@@ -53,6 +53,40 @@ header h1 {
 header p {
     color: var(--text-muted);
     font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Mode Switcher */
+.mode-switcher {
+    display: inline-flex;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 0.5rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.mode-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 0.6rem 2rem;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mode-btn:hover {
+    color: var(--text-main);
+}
+
+.mode-btn.active {
+    background: var(--accent-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
 }
 
 .grid-layout {
@@ -242,8 +276,8 @@ input[type="range"]::-webkit-slider-thumb:hover {
     background-size: 20px 20px;
 }
 
-/* THE FLEX CONTAINER */
-.flex-container {
+/* THE LAYOUT CONTAINER */
+.layout-container {
     background: rgba(15, 23, 42, 0.4);
     border: 2px dashed rgba(255, 255, 255, 0.2);
     border-radius: 12px;
@@ -251,32 +285,47 @@ input[type="range"]::-webkit-slider-thumb:hover {
     height: 100%;
     min-height: 350px;
     padding: 10px;
+    /* initial mode setup from JS, but here's fallback */
     display: flex;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.flex-item {
+.layout-item {
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 2rem;
     font-weight: 700;
     color: white;
-    width: 80px;
-    height: 80px;
+    /* when in flex mode, width/height works. In grid they just size themselves unless requested */
+    min-width: 80px;
+    min-height: 80px;
     border-radius: 16px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     transition: all 0.3s ease;
     animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
+/* Special behavior for layout-item when container is in grid mode */
+.layout-container[data-mode="grid"] .layout-item {
+    /* grid items naturally stretch, we'll let CSS handle the specific size based on Grid templates */
+    width: auto;
+    height: auto;
+}
+
+/* Special behavior for layout-item when container is in flex mode */
+.layout-container[data-mode="flex"] .layout-item {
+    width: 80px;
+    height: 80px;
+}
+
+
 /* Colorful items */
-.flex-item:nth-child(3n + 1) { background: var(--item-gradient-1); }
-.flex-item:nth-child(3n + 2) { background: var(--item-gradient-2); }
-.flex-item:nth-child(3n + 3) { background: var(--item-gradient-3); }
-.flex-item:nth-child(3n + 4) { background: var(--item-gradient-1); }
-.flex-item:nth-child(3n + 5) { background: var(--item-gradient-2); }
-.flex-item:nth-child(3n + 6) { background: var(--item-gradient-3); }
+.layout-item:nth-child(5n + 1) { background: var(--item-gradient-1); }
+.layout-item:nth-child(5n + 2) { background: var(--item-gradient-2); }
+.layout-item:nth-child(5n + 3) { background: var(--item-gradient-3); }
+.layout-item:nth-child(5n + 4) { background: linear-gradient(135deg, #eab308 0%, #f97316 100%); }
+.layout-item:nth-child(5n + 5) { background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); }
 
 /* Code Output */
 .code-panel {

@@ -3,16 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flexbox Playground - Aprende CSS Flexbox</title>
-    <meta name="description" content="Una herramienta interactiva y visual para dominar CSS Flexbox.">
+    <title>CSS Layout Playground - Aprende Flexbox y Grid</title>
+    <meta name="description" content="Una herramienta interactiva y visual para dominar CSS Flexbox y Grid.">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="app-container">
         <header>
-            <h1>Flexbox Maestro</h1>
-            <p>Aprende, experimenta y domina <b>display: flex</b> visualmente.</p>
+            <h1><span id="header-mode-title">Flexbox</span> Maestro</h1>
+            <p>Aprende, experimenta y domina visualmente.</p>
+            <div class="mode-switcher">
+                <button class="mode-btn active" data-mode="flex">Flexbox</button>
+                <button class="mode-btn" data-mode="grid">CSS Grid</button>
+            </div>
         </header>
         
         <main class="grid-layout">
@@ -20,60 +24,133 @@
             <section class="glass-panel controls-panel">
                 <h2>Propiedades del Contenedor</h2>
                 
-                <div class="control-group">
-                    <label for="flex-direction">flex-direction</label>
-                    <select id="flex-direction" data-property="flexDirection">
-                        <option value="row">row (default)</option>
-                        <option value="row-reverse">row-reverse</option>
-                        <option value="column">column</option>
-                        <option value="column-reverse">column-reverse</option>
-                    </select>
+                <!-- Flexbox Controls -->
+                <div id="flex-controls" class="controls-section active">
+                    <div class="control-group">
+                        <label for="flex-direction">flex-direction</label>
+                        <select id="flex-direction" data-property="flexDirection">
+                            <option value="row">row (default)</option>
+                            <option value="row-reverse">row-reverse</option>
+                            <option value="column">column</option>
+                            <option value="column-reverse">column-reverse</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="justify-content">justify-content</label>
+                        <select id="justify-content" data-property="justifyContent">
+                            <option value="flex-start">flex-start (default)</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="center">center</option>
+                            <option value="space-between">space-between</option>
+                            <option value="space-around">space-around</option>
+                            <option value="space-evenly">space-evenly</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="align-items">align-items</label>
+                        <select id="align-items" data-property="alignItems">
+                            <option value="stretch">stretch (default)</option>
+                            <option value="flex-start">flex-start</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="center">center</option>
+                            <option value="baseline">baseline</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="flex-wrap">flex-wrap</label>
+                        <select id="flex-wrap" data-property="flexWrap">
+                            <option value="nowrap">nowrap (default)</option>
+                            <option value="wrap">wrap</option>
+                            <option value="wrap-reverse">wrap-reverse</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="align-content">align-content</label>
+                        <select id="align-content" data-property="alignContent">
+                            <option value="stretch">stretch (default)</option>
+                            <option value="flex-start">flex-start</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="center">center</option>
+                            <option value="space-between">space-between</option>
+                            <option value="space-around">space-around</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div class="control-group">
-                    <label for="justify-content">justify-content</label>
-                    <select id="justify-content" data-property="justifyContent">
-                        <option value="flex-start">flex-start (default)</option>
-                        <option value="flex-end">flex-end</option>
-                        <option value="center">center</option>
-                        <option value="space-between">space-between</option>
-                        <option value="space-around">space-around</option>
-                        <option value="space-evenly">space-evenly</option>
-                    </select>
-                </div>
+                <!-- Grid Controls -->
+                <div id="grid-controls" class="controls-section" style="display: none;">
+                    <div class="control-group">
+                        <label for="grid-template-columns">grid-template-columns</label>
+                        <select id="grid-template-columns" data-property="gridTemplateColumns">
+                            <option value="none">none (default)</option>
+                            <option value="repeat(3, 1fr)">repeat(3, 1fr)</option>
+                            <option value="repeat(auto-fit, minmax(100px, 1fr))">repeat(auto-fit, minmax(100px, 1fr))</option>
+                            <option value="1fr 2fr 1fr">1fr 2fr 1fr</option>
+                            <option value="100px 1fr 100px">100px 1fr 100px</option>
+                        </select>
+                    </div>
 
-                <div class="control-group">
-                    <label for="align-items">align-items</label>
-                    <select id="align-items" data-property="alignItems">
-                        <option value="stretch">stretch (default)</option>
-                        <option value="flex-start">flex-start</option>
-                        <option value="flex-end">flex-end</option>
-                        <option value="center">center</option>
-                        <option value="baseline">baseline</option>
-                    </select>
-                </div>
+                    <div class="control-group">
+                        <label for="grid-template-rows">grid-template-rows</label>
+                        <select id="grid-template-rows" data-property="gridTemplateRows">
+                            <option value="none">none (default)</option>
+                            <option value="repeat(2, 1fr)">repeat(2, 1fr)</option>
+                            <option value="100px 200px">100px 200px</option>
+                            <option value="auto 1fr">auto 1fr</option>
+                        </select>
+                    </div>
 
-                <div class="control-group">
-                    <label for="flex-wrap">flex-wrap</label>
-                    <select id="flex-wrap" data-property="flexWrap">
-                        <option value="nowrap">nowrap (default)</option>
-                        <option value="wrap">wrap</option>
-                        <option value="wrap-reverse">wrap-reverse</option>
-                    </select>
+                    <div class="control-group">
+                        <label for="grid-justify-content">justify-content</label>
+                        <select id="grid-justify-content" data-property="justifyContentGrid">
+                            <option value="stretch">stretch (default)</option>
+                            <option value="start">start</option>
+                            <option value="end">end</option>
+                            <option value="center">center</option>
+                            <option value="space-between">space-between</option>
+                            <option value="space-around">space-around</option>
+                            <option value="space-evenly">space-evenly</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="grid-align-content">align-content</label>
+                        <select id="grid-align-content" data-property="alignContentGrid">
+                            <option value="stretch">stretch (default)</option>
+                            <option value="start">start</option>
+                            <option value="end">end</option>
+                            <option value="center">center</option>
+                            <option value="space-between">space-between</option>
+                            <option value="space-around">space-around</option>
+                            <option value="space-evenly">space-evenly</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="grid-justify-items">justify-items</label>
+                        <select id="grid-justify-items" data-property="justifyItemsGrid">
+                            <option value="stretch">stretch (default)</option>
+                            <option value="start">start</option>
+                            <option value="end">end</option>
+                            <option value="center">center</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="grid-align-items">align-items</label>
+                        <select id="grid-align-items" data-property="alignItemsGrid">
+                            <option value="stretch">stretch (default)</option>
+                            <option value="start">start</option>
+                            <option value="end">end</option>
+                            <option value="center">center</option>
+                        </select>
+                    </div>
                 </div>
                 
-                <div class="control-group">
-                    <label for="align-content">align-content</label>
-                    <select id="align-content" data-property="alignContent">
-                        <option value="stretch">stretch (default)</option>
-                        <option value="flex-start">flex-start</option>
-                        <option value="flex-end">flex-end</option>
-                        <option value="center">center</option>
-                        <option value="space-between">space-between</option>
-                        <option value="space-around">space-around</option>
-                    </select>
-                </div>
-
                 <div class="control-group">
                     <label for="gap">gap</label>
                     <input type="range" id="gap" min="0" max="100" value="10" data-property="gap" data-unit="px">
@@ -90,10 +167,11 @@
             <!-- Panel de Vista Previa -->
             <section class="preview-section">
                 <div class="glass-panel preview-panel">
-                    <div id="flex-container" class="flex-container">
-                        <div class="flex-item">1</div>
-                        <div class="flex-item">2</div>
-                        <div class="flex-item">3</div>
+                    <div id="layout-container" class="layout-container" data-mode="flex">
+                        <div class="layout-item">1</div>
+                        <div class="layout-item">2</div>
+                        <div class="layout-item">3</div>
+                        <div class="layout-item">4</div>
                     </div>
                 </div>
 
@@ -105,7 +183,7 @@
                         </button>
                     </div>
                     <pre><code id="css-output">
-.flex-container {
+.container {
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
